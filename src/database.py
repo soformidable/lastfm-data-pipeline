@@ -3,6 +3,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text, Table, MetaData
 from sqlalchemy.dialects.mysql import insert
+import certifi
 import pandas as pd
 import logging
 import json
@@ -25,7 +26,11 @@ def get_engine():
             h    = os.getenv("DB_HOST"),
             port = os.getenv("DB_PORT"),
             db   = os.getenv("DB_NAME"),
-        )
+        ),
+        connect_args={
+            "ssl": {"ca": certifi.where()}
+        },
+        pool_pre_ping=True,
     )
 
 

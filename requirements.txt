@@ -1,6 +1,7 @@
 pandas
 sqlalchemy
 pymysql
+certifi
 requests
 python-dotenv
 streamlit
